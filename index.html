@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hollowmere Seedling Almanor · The Art of Shadow & Soil</title>
+  <!-- Fonts: 100% custom, no system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f5f1eb;
+      color: #1f1c18;
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ----- brand identity: Hollowmere Seedling Almanor ----- */
+    :root {
+      --ink: #1f1c18;
+      --paper: #f5f1eb;
+      --moss: #3f5e3a;
+      --lichen: #8aa07c;
+      --dusk: #b7a99a;
+      --ember: #c25e3a;
+      --shadow: rgba(31, 28, 24, 0.06);
+      --card-bg: #fcf9f5;
+      --border-soft: #e3dbd1;
+    }
+
+    /* ----- typography (premium, handcrafted) ----- */
+    h1, h2, h3, h4, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    h1 { font-size: 4.2rem; line-height: 1.1; }
+    h2 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 0.5rem; }
+    h3 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    p { margin-bottom: 1.2rem; }
+
+    /* ----- navigation (unique: floating bridge) ----- */
+    .nav-bridge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 0.8rem;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .nav-bridge::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 120px;
+      height: 2px;
+      background: var(--moss);
+    }
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-icon {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: var(--moss);
+      border-radius: 60% 40% 50% 50% / 45% 50% 40% 55%;
+      margin-right: 4px;
+      box-shadow: 4px 6px 0 var(--ember);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .nav-links a { padding: 0.2rem 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-links a:hover { border-bottom-color: var(--moss); }
+
+    /* ----- homepage architecture: 'Chronicle Weaver' layout ----- */
+    /* section 1: editorial column (split) */
+    .chronicle-weaver {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      margin-bottom: 5rem;
+      background: var(--card-bg);
+      padding: 2.5rem 2.5rem 2.5rem 2.5rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 20px 40px -20px rgba(31,28,24,0.12);
+    }
+    .chronicle-weaver .lead {
+      border-right: 1px solid var(--border-soft);
+      padding-right: 2.5rem;
+    }
+    .chronicle-weaver .lead h1 {
+      font-size: 3.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .chronicle-weaver .meta-badge {
+      display: inline-block;
+      background: var(--moss);
+      color: #f5f1eb;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .chronicle-weaver .secondary {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .chronicle-weaver .secondary .card-mini {
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 1.2rem;
+    }
+    .chronicle-weaver .secondary .card-mini:last-child { border: 0; }
+
+    /* section 2: knowledge hub (grid with varied cards) */
+    .knowledge-hub {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+      margin-bottom: 5rem;
+    }
+    .hub-card {
+      background: var(--card-bg);
+      padding: 1.8rem 1.5rem;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .hub-card:nth-child(2) { border-radius: 12px 40px 12px 40px; background: #f0ede7; }
+    .hub-card:nth-child(3) { border-radius: 60px 8px 60px 8px; background: #faf7f2; }
+    .hub-card:nth-child(4) { border-radius: 8px 60px 8px 60px; background: #edeae3; }
+    .hub-card:hover { transform: translateY(-4px); border-color: var(--lichen); }
+    .hub-card .cat-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    /* section 3: timeline narrative (storytelling) */
+    .timeline-narrative {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 5rem;
+      background: #e8e2d9;
+      padding: 2.8rem 2.8rem;
+      border-radius: 120px 20px 120px 20px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 1.8rem;
+      border-bottom: 1px solid rgba(31,28,24,0.08);
+      padding-bottom: 1.2rem;
+    }
+    .timeline-item:last-child { border: 0; }
+    .timeline-year {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2rem;
+      color: var(--ember);
+      line-height: 1;
+    }
+
+    /* section 4: floating card grid (interactive) */
+    .floating-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-bottom: 5rem;
+    }
+    .float-card {
+      background: var(--card-bg);
+      padding: 2rem 1.8rem 1.8rem;
+      border-radius: 30px 60px 30px 60px;
+      box-shadow: 10px 18px 30px -12px rgba(31,28,24,0.18);
+      transition: all 0.25s;
+      border: 1px solid #eae3da;
+    }
+    .float-card:nth-child(2) { border-radius: 60px 30px 60px 30px; background: #f4efe9; }
+    .float-card:nth-child(3) { border-radius: 20px 70px 20px 70px; background: #faf6f0; }
+    .float-card:hover { transform: rotate(0.5deg) scale(1.01); box-shadow: 16px 24px 40px -16px rgba(31,28,24,0.2); }
+
+    /* ----- long-form article (sample)  ----- */
+    .article-full {
+      margin: 5rem 0;
+      background: #fcf9f5;
+      padding: 3.5rem 4rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 6px 24px var(--shadow);
+    }
+    .article-full h2 { font-size: 3.2rem; }
+    .article-full h3 { font-size: 2rem; margin-top: 2rem; }
+    .article-full table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      background: #f0ede7;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .article-full th, .article-full td {
+      padding: 0.9rem 1.2rem;
+      text-align: left;
+      border-bottom: 1px solid #d6cec2;
+    }
+    .article-full th { background: var(--moss); color: #f5f1eb; font-weight: 400; letter-spacing: 0.5px; }
+
+    /* ----- footer (handcrafted) ----- */
+    .footprint {
+      margin-top: 5rem;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+    .footprint .col h4 { font-family: 'Instrument Serif', serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .footprint .col a { display: block; margin-bottom: 0.3rem; color: #3f3a34; }
+    .footprint .col a:hover { color: var(--moss); }
+
+    /* ----- utility & responsiveness ----- */
+    .badge-soft { background: var(--lichen); padding: 0.1rem 0.8rem; border-radius: 30px; color: #1f1c18; font-size: 0.7rem; }
+    .mt-1 { margin-top: 1rem; }
+    hr { border: 0; border-top: 1px solid var(--border-soft); margin: 2rem 0; }
+
+    @media (max-width: 1000px) {
+      .chronicle-weaver { grid-template-columns: 1fr; }
+      .chronicle-weaver .lead { border-right: 0; padding-right: 0; }
+      .knowledge-hub { grid-template-columns: repeat(2,1fr); }
+      .floating-grid { grid-template-columns: 1fr 1fr; }
+      .footprint { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 3rem; }
+    }
+    @media (max-width: 680px) {
+      .nav-bridge { flex-direction: column; gap: 1rem; align-items: start; }
+      .knowledge-hub { grid-template-columns: 1fr; }
+      .floating-grid { grid-template-columns: 1fr; }
+      .footprint { grid-template-columns: 1fr; }
+      .article-full { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (floating bridge) -->
+  <nav class="nav-bridge">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      Hollowmere Seedling · Almanor
+    </div>
+    <div class="nav-links">
+    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+					 <li><a href="categories.html">CATEGORIES</a></li>
+					<li><a href="disclamier.html">DISCLAMIER</a></li>
+    </div>
+  </nav>
+
+  <!-- homepage architecture: chronicle weaver (editorial + secondary) -->
+  <section class="chronicle-weaver">
+    <div class="lead">
+      <span class="meta-badge">🌱 seed & shadow</span>
+      <h1>The art of tending the Hollowmere</h1>
+      <p style="font-size: 1.2rem; color: #3f3a34;">Where soil remembers and light forgets — a chronicle of deep gardening, ancient cultivars, and the quiet patience of the earth.</p>
+      <div style="display: flex; gap: 0.8rem; margin-top: 1.5rem;">
+        <span class="badge-soft">by Elara Voss</span>
+        <span class="badge-soft">⏳ 12 min read</span>
+      </div>
+    </div>
+    <div class="secondary">
+      <div class="card-mini">
+        <span style="color: var(--ember); font-size: 0.8rem; letter-spacing: 1px;">FEATURED</span>
+        <h3>Mycelium & memory</h3>
+        <p style="font-size: 0.9rem;">How fungal networks rewrite the grammar of the garden.</p>
+      </div>
+      <div class="card-mini">
+        <span style="color: var(--moss); font-size: 0.8rem; letter-spacing: 1px;">NEW</span>
+        <h3>Seven forgotten roots</h3>
+        <p style="font-size: 0.9rem;">Pre-industrial tubers that still whisper in the hedgerows.</p>
+      </div>
+      <div class="card-mini">
+        <span style="color: var(--dusk); font-size: 0.8rem; letter-spacing: 1px;">CLASSIC</span>
+        <h3>The almanac of frost</h3>
+        <p style="font-size: 0.9rem;">Reading the winter garden, a meditation on dormancy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- knowledge hub (4 cards, different styles) -->
+  <section class="knowledge-hub">
+    <div class="hub-card"><span class="cat-icon">🌿</span><h3>Soil</h3><p>Living architecture beneath our feet – 6 essays on tilth.</p></div>
+    <div class="hub-card"><span class="cat-icon">🌼</span><h3>Bloom</h3><p>Chronology of petals: when the Hollowmere erupts.</p></div>
+    <div class="hub-card"><span class="cat-icon">🌙</span><h3>Nocturnals</h3><p>Gardens that breathe at night – moonflowers and moths.</p></div>
+    <div class="hub-card"><span class="cat-icon">🪶</span><h3>Flight</h3><p>Birds, bees, and the seed-carriers of the almanor.</p></div>
+  </section>
+
+  <!-- timeline narrative (storytelling) -->
+  <section class="timeline-narrative">
+    <h2 style="font-size: 2.6rem; margin-bottom: 0.2rem;">The gardener’s year</h2>
+    <p style="margin-bottom: 1.8rem;">A seasonal map of the Hollowmere, from first thaw to final harvest.</p>
+    <div class="timeline-item"><span class="timeline-year">I</span><div><h3>Thaw · February</h3><p>Breaking ground, the scent of wet clay, first sorrels.</p></div></div>
+    <div class="timeline-item"><span class="timeline-year">II</span><div><h3>Emergence · April</h3><p>Nettles, wild garlic, and the return of the amber bees.</p></div></div>
+    <div class="timeline-item"><span class="timeline-year">III</span><div><h3>Solstice · June</h3><p>Peak light, roses gone feral, and the foxglove bells.</p></div></div>
+  </section>
+
+  <!-- floating card grid (interactive) -->
+  <section class="floating-grid">
+    <div class="float-card"><span style="font-size: 2.4rem;">📖</span><h3>On compost</h3><p>A 3-part guide to building living soil from kitchen scraps and fallen leaves.</p><span style="display: inline-block; margin-top: 0.8rem; background: var(--moss); color: white; padding: 0.1rem 1rem; border-radius: 40px; font-size: 0.7rem;">read</span></div>
+    <div class="float-card"><span style="font-size: 2.4rem;">🌰</span><h3>Acorn economy</h3><p>Foraging, leaching, and the ancient bread of the oak.</p><span style="display: inline-block; margin-top: 0.8rem; background: var(--ember); color: white; padding: 0.1rem 1rem; border-radius: 40px; font-size: 0.7rem;">explore</span></div>
+    <div class="float-card"><span style="font-size: 2.4rem;">🪄</span><h3>Weed lore</h3><p>Dandelion, dock, and the medicine of the untended.</p><span style="display: inline-block; margin-top: 0.8rem; background: var(--lichen); color: #1f1c18; padding: 0.1rem 1rem; border-radius: 40px; font-size: 0.7rem;">discover</span></div>
+  </section>
+
+  <!-- long-form article (authority content) -->
+  <article class="article-full">
+    <span class="meta-badge" style="background: var(--ember);">🌱 masterclass</span>
+    <h2>Root pruning & the art of restraint</h2>
+    <p style="font-size: 1.1rem;">A deep dive into the hidden life of roots — how cutting back can propel growth, and why the best gardeners are also the most patient.</p>
+    <hr>
+    <h3>Why we fear the root</h3>
+    <p>Most gardeners obsess over what blooms above the soil. But the real conversation happens in the dark. The Hollowmere tradition teaches that <strong>pruning roots</strong> is not an act of violence but of re‑orientation. When we sever a taproot, we force the plant to send out lateral feeders, creating a more resilient, drought‑proof system. This is not a myth; it is botany.</p>
+    <h3>The three mistakes of over‑watering</h3>
+    <ul style="margin-bottom: 1.2rem; padding-left: 1.5rem;">
+      <li>Flooding the root zone — drowns the mycorrhizal network.</li>
+      <li>Frequent shallow watering — encourages surface roots, weak anchorage.</li>
+      <li>Ignoring drainage — the silent killer of perennials.</li>
+    </ul>
+    <h3>Comparison: dry vs. moist regimes</h3>
+    <table>
+      <tr><th>Characteristic</th><th>Dry regime</th><th>Moist regime</th></tr>
+      <tr><td>Root depth</td><td>Deep (30–60cm)</td><td>Shallow (10–20cm)</td></tr>
+      <tr><td>Disease resistance</td><td>High</td><td>Moderate</td></tr>
+      <tr><td>Flower size</td><td>Smaller, more numerous</td><td>Larger, fewer</td></tr>
+    </table>
+    <h3>Expert advice: the “finger test”</h3>
+    <p>Before you water, insert your finger into the soil up to the second knuckle. If it feels cool and damp, wait. If it’s dry, water deeply. This simple ritual, passed down through generations of Hollowmere gardeners, reduces water use by 40% and strengthens roots.</p>
+    <h3>FAQs</h3>
+    <p><strong>Q: Can I prune roots in summer?</strong><br>A: Only in early spring or autumn. Summer pruning stresses the plant.</p>
+    <p><strong>Q: What about potted plants?</strong><br>A: Repot every 2 years and trim the outer root mass — they will thank you.</p>
+    <p><em>— This guide is part of the Almanor’s permanent archive, updated with new findings from the Hollowmere trial gardens.</em></p>
+  </article>
+
+  <!-- minimal footer (handcrafted) -->
+  <footer class="footprint">
+    <div class="col">
+      <h4>Hollowmere · Almanor</h4>
+      <p style="color: #3f3a34;">A journal of shadow, soil, and the slow bloom. Founded in the spirit of the old world gardens.</p>
+      <p style="margin-top: 1rem; font-size: 0.8rem;">© 2026 · All rights reserved</p>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Archive</a><a href="#">Authors</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="#">About</a><a href="#">Contact</a><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <a href="#">FAQ</a><a href="#">Editorial Policy</a><a href="#">Cookie Policy</a><a href="#">Sitemap</a>
+    </div>
+  </footer>
+
+  <!-- hidden pages links (for completeness) -->
+  <div style="display: none;">Pages: Home, Blog, Categories, About, Contact, Privacy Policy, Terms & Conditions, Cookie Policy, Disclaimer, Editorial Policy, Authors, Archive, Resources, FAQ, Sitemap</div>
+</div>
+</body>
+</html>

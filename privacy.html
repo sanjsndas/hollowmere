@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy · Hollowmere Seedling Almanor</title>
+  <!-- Fonts: 100% custom, no system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f5f1eb;
+      color: #1f1c18;
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ----- brand identity: Hollowmere Seedling Almanor ----- */
+    :root {
+      --ink: #1f1c18;
+      --paper: #f5f1eb;
+      --moss: #3f5e3a;
+      --lichen: #8aa07c;
+      --dusk: #b7a99a;
+      --ember: #c25e3a;
+      --shadow: rgba(31, 28, 24, 0.06);
+      --card-bg: #fcf9f5;
+      --border-soft: #e3dbd1;
+    }
+
+    /* ----- typography (premium, handcrafted) ----- */
+    h1, h2, h3, h4, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    h1 { font-size: 4.2rem; line-height: 1.1; }
+    h2 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 0.5rem; }
+    h3 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    p { margin-bottom: 1.2rem; }
+
+    /* ----- navigation (floating bridge) ----- */
+    .nav-bridge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 0.8rem;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .nav-bridge::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 120px;
+      height: 2px;
+      background: var(--moss);
+    }
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-icon {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: var(--moss);
+      border-radius: 60% 40% 50% 50% / 45% 50% 40% 55%;
+      margin-right: 4px;
+      box-shadow: 4px 6px 0 var(--ember);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .nav-links a { padding: 0.2rem 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-links a:hover { border-bottom-color: var(--moss); }
+    .nav-links a.active { border-bottom-color: var(--moss); }
+
+    /* ----- privacy hero (chronicle weaver variant) ----- */
+    .privacy-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+      background: var(--card-bg);
+      padding: 2.5rem 2.5rem 2.5rem 2.5rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 20px 40px -20px rgba(31,28,24,0.12);
+    }
+    .privacy-hero .lead {
+      border-right: 1px solid var(--border-soft);
+      padding-right: 2.5rem;
+    }
+    .privacy-hero .lead h1 {
+      font-size: 3.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .privacy-hero .meta-badge {
+      display: inline-block;
+      background: var(--moss);
+      color: #f5f1eb;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .privacy-hero .secondary {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .privacy-hero .secondary .card-mini {
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 1.2rem;
+    }
+    .privacy-hero .secondary .card-mini:last-child { border: 0; }
+
+    /* ----- privacy content (two-column) ----- */
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    .privacy-card {
+      background: var(--card-bg);
+      padding: 2.5rem 2.8rem;
+      border-radius: 60px 20px 60px 20px;
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+    .privacy-card h2 { font-size: 2.4rem; margin-bottom: 0.2rem; }
+    .privacy-card .sub {
+      margin-bottom: 1.8rem;
+      color: #3f3a34;
+    }
+    .privacy-card p {
+      margin-bottom: 1.2rem;
+    }
+    .privacy-card ul {
+      margin: 1rem 0 1.5rem 1.5rem;
+      list-style: circle;
+    }
+    .privacy-card ul li {
+      margin-bottom: 0.4rem;
+    }
+    .highlight-box {
+      background: #f0ede7;
+      padding: 1.2rem 1.8rem;
+      border-radius: 40px 12px 40px 12px;
+      margin: 1.8rem 0;
+      border-left: 4px solid var(--moss);
+    }
+
+    .privacy-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .detail-card {
+      background: var(--card-bg);
+      padding: 2rem 1.8rem;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: 0 4px 12px var(--shadow);
+      border: 1px solid transparent;
+    }
+    .detail-card:nth-child(2) { border-radius: 12px 40px 12px 40px; background: #f0ede7; }
+    .detail-card h4 { font-family: 'Instrument Serif', serif; font-size: 1.6rem; margin-bottom: 0.2rem; }
+    .detail-card .icon { font-size: 2rem; display: block; margin-bottom: 0.2rem; }
+
+    /* ----- FAQ / extra section (timeline style) ----- */
+    .faq-section {
+      margin-bottom: 4rem;
+      background: #e8e2d9;
+      padding: 2.8rem 2.8rem;
+      border-radius: 120px 20px 120px 20px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
+    }
+    .faq-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 1.8rem;
+      border-bottom: 1px solid rgba(31,28,24,0.08);
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .faq-item:last-child { border: 0; margin-bottom: 0; }
+    .faq-num {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2rem;
+      color: var(--ember);
+      line-height: 1;
+    }
+
+    /* ----- footer (handcrafted) ----- */
+    .footprint {
+      margin-top: 5rem;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+    .footprint .col h4 { font-family: 'Instrument Serif', serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .footprint .col a { display: block; margin-bottom: 0.3rem; color: #3f3a34; }
+    .footprint .col a:hover { color: var(--moss); }
+
+    /* ----- utility ----- */
+    .badge-soft { background: var(--lichen); padding: 0.1rem 0.8rem; border-radius: 30px; color: #1f1c18; font-size: 0.7rem; }
+    .mt-1 { margin-top: 1rem; }
+    hr { border: 0; border-top: 1px solid var(--border-soft); margin: 2rem 0; }
+
+    @media (max-width: 1000px) {
+      .privacy-hero { grid-template-columns: 1fr; }
+      .privacy-hero .lead { border-right: 0; padding-right: 0; }
+      .privacy-grid { grid-template-columns: 1fr; }
+      .footprint { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 3rem; }
+    }
+    @media (max-width: 680px) {
+      .nav-bridge { flex-direction: column; gap: 1rem; align-items: start; }
+      .footprint { grid-template-columns: 1fr; }
+      .privacy-card { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (floating bridge) -->
+  <nav class="nav-bridge">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      Hollowmere Seedling · Almanor
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html" class="active">Privacy Policy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="categories.html">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- privacy hero (chronicle weaver style) -->
+  <section class="privacy-hero">
+    <div class="lead">
+      <span class="meta-badge">🔒 · quiet ground</span>
+      <h1>Privacy & the old code</h1>
+      <p style="font-size: 1.2rem; color: #3f3a34;">We keep your data as we keep our seeds — safe, respected, and never traded. This policy explains how Hollowmere Almanor honors your trust.</p>
+      <div style="display: flex; gap: 0.8rem; margin-top: 1.5rem;">
+        <span class="badge-soft">📜 last amended: 2026 · midsummer</span>
+        <span class="badge-soft">🌱 no third-party sales</span>
+      </div>
+    </div>
+    <div class="secondary">
+      <div class="card-mini">
+        <span style="color: var(--ember); font-size: 0.8rem; letter-spacing: 1px;">YOUR RIGHTS</span>
+        <h3>Access & erasure</h3>
+        <p style="font-size: 0.9rem;">Request a copy of your data or ask us to forget it — simply write to us.</p>
+      </div>
+      <div class="card-mini">
+        <span style="color: var(--moss); font-size: 0.8rem; letter-spacing: 1px;">DATA STEWARDSHIP</span>
+        <h3>Minimal collection</h3>
+        <p style="font-size: 0.9rem;">We only collect what is needed to correspond with you. No tracking, no analytics.</p>
+      </div>
+      <div class="card-mini">
+        <span style="color: var(--dusk); font-size: 0.8rem; letter-spacing: 1px;">SECURITY</span>
+        <h3>Encrypted garden</h3>
+        <p style="font-size: 0.9rem;">All communications are secured with TLS. We treat your data like heirloom seeds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- privacy content + details -->
+  <div class="privacy-grid">
+    <div class="privacy-card">
+      <h2>Our pledge</h2>
+      <p class="sub">Hollowmere Almanor is a reader-supported journal. We do not sell, rent, or trade your personal information.</p>
+      <p><strong>Information we collect</strong> — when you subscribe or send a message, we may ask for your name and email address. We also keep a record of your correspondence if you have written to us. We do not use cookies for tracking or advertising.</p>
+      
+      <div class="highlight-box">
+        <strong>🌿 Your data is yours.</strong> You may request access, correction, or deletion at any time. We respond within 14 days.
+      </div>
+
+      <p><strong>How we use your information</strong> — to reply to your messages, send you occasional updates (if you have opted in), and to improve our editorial content. We never share your data with third parties, except when required by law.</p>
+      <p><strong>Data retention</strong> — we keep your information only as long as necessary to fulfill the purposes outlined above, or as required by law. You can ask us to delete your data at any time.</p>
+      <p><strong>Children’s privacy</strong> — our journal is intended for a general audience. We do not knowingly collect information from children under 13. If you believe we have inadvertently done so, please contact us.</p>
+      
+      <ul>
+        <li><strong>Email:</strong> privacy@hollowmere.almanor</li>
+        <li><strong>Post:</strong> Hollowmere Almanor, P.O. Box 47, Elderwood, EW 3P8</li>
+        <li><strong>Response time:</strong> within 14 days (often sooner)</li>
+      </ul>
+      <p>We reserve the right to update this policy. The latest version will always be posted here with the date of the last amendment.</p>
+    </div>
+
+    <div class="privacy-details">
+      <div class="detail-card">
+        <span class="icon">🕊️</span>
+        <h4>Your rights</h4>
+        <p>Access, rectification, erasure, restriction, and portability. We honor every request.</p>
+        <p style="font-size: 0.85rem; color: #3f3a34;">No need for legal jargon — just write to us plainly.</p>
+      </div>
+      <div class="detail-card">
+        <span class="icon">📬</span>
+        <h4>Data controller</h4>
+        <p>Hollowmere Almanor (Elderwood Valley)<br>contact@hollowmere.almanor</p>
+        <p style="font-size: 0.85rem; color: #3f3a34;">We are the sole stewards of your data.</p>
+      </div>
+      <div class="detail-card">
+        <span class="icon">⚖️</span>
+        <h4>Legal basis</h4>
+        <p>We process data based on your consent and our legitimate interest in corresponding with you and improving our journal.</p>
+        <p style="font-size: 0.85rem; color: #3f3a34;">You can withdraw consent at any time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ (timeline narrative style) -->
+  <section class="faq-section">
+    <h2 style="font-size: 2.6rem; margin-bottom: 0.2rem;">Frequently asked</h2>
+    <p style="margin-bottom: 1.8rem;">Clarifying the old code — your privacy questions, answered.</p>
+    <div class="faq-item"><span class="faq-num">I</span><div><h3>Do you use cookies?</h3><p>We use minimal, non-tracking cookies only for essential site functions (e.g., remembering your cookie preferences). We do not use analytics or advertising cookies.</p></div></div>
+    <div class="faq-item"><span class="faq-num">II</span><div><h3>How do I request deletion of my data?</h3><p>Send an email to privacy@hollowmere.almanor with the subject “Data deletion request”. We will confirm your identity and process your request within 14 days.</p></div></div>
+    <div class="faq-item"><span class="faq-num">III</span><div><h3>Is my data shared with anyone?</h3><p>No. We do not share, sell, or rent your data to any third party. We only disclose information if required by law or to protect the rights of Hollowmere Almanor.</p></div></div>
+  </section>
+
+  <!-- footer (handcrafted) -->
+  <footer class="footprint">
+    <div class="col">
+      <h4>Hollowmere · Almanor</h4>
+      <p style="color: #3f3a34;">A journal of shadow, soil, and the slow bloom. Founded in the spirit of the old world gardens.</p>
+      <p style="margin-top: 1rem; font-size: 0.8rem;">© 2026 · All rights reserved</p>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Archive</a><a href="#">Authors</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="#">About</a><a href="#">Contact</a><a href="privacy.html">Privacy Policy</a><a href="#">Terms & Conditions</a>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <a href="#">FAQ</a><a href="#">Editorial Policy</a><a href="#">Cookie Policy</a><a href="#">Sitemap</a>
+    </div>
+  </footer>
+
+  <!-- hidden pages links (for completeness) -->
+  <div style="display: none;">Pages: Home, Blog, Categories, About, Contact, Privacy Policy, Terms & Conditions, Cookie Policy, Disclaimer, Editorial Policy, Authors, Archive, Resources, FAQ, Sitemap</div>
+</div>
+</body>
+</html>

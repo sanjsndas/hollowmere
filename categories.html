@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories · Hollowmere Seedling Almanor</title>
+  <!-- Fonts: Instrument Serif + Public Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (same family as terms) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f5f1eb;
+      color: #1f1c18;
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ----- brand identity (same as terms) ----- */
+    :root {
+      --ink: #1f1c18;
+      --paper: #f5f1eb;
+      --moss: #3f5e3a;
+      --lichen: #8aa07c;
+      --dusk: #b7a99a;
+      --ember: #c25e3a;
+      --shadow: rgba(31, 28, 24, 0.06);
+      --card-bg: #fcf9f5;
+      --border-soft: #e3dbd1;
+    }
+
+    /* ----- typography (premium, handcrafted) ----- */
+    h1, h2, h3, h4, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    h1 { font-size: 4.2rem; line-height: 1.1; }
+    h2 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 0.5rem; }
+    h3 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    p { margin-bottom: 1.2rem; }
+
+    /* ----- navigation (floating bridge) ----- */
+    .nav-bridge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 0.8rem;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .nav-bridge::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 120px;
+      height: 2px;
+      background: var(--moss);
+    }
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-icon {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: var(--moss);
+      border-radius: 60% 40% 50% 50% / 45% 50% 40% 55%;
+      margin-right: 4px;
+      box-shadow: 4px 6px 0 var(--ember);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .nav-links a { padding: 0.2rem 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-links a:hover { border-bottom-color: var(--moss); }
+    .nav-links li { list-style: none; }
+
+    /* ----- categories hero (garden of topics) ----- */
+    .categories-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+      background: var(--card-bg);
+      padding: 2.8rem 2.8rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 20px 40px -20px rgba(31,28,24,0.12);
+    }
+    .categories-hero .lead {
+      border-right: 1px solid var(--border-soft);
+      padding-right: 2.5rem;
+    }
+    .categories-hero .lead h1 {
+      font-size: 3.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .meta-badge {
+      display: inline-block;
+      background: var(--moss);
+      color: #f5f1eb;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .badge-soft {
+      background: var(--lichen);
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      color: #1f1c18;
+      font-size: 0.7rem;
+    }
+    .categories-hero .portrait {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .categories-hero .portrait .card-mini {
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 1.2rem;
+    }
+    .categories-hero .portrait .card-mini:last-child { border: 0; }
+
+    /* ----- category grid (the almanor's shelves) ----- */
+    .category-shelves {
+      margin: 4rem 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .shelf-card {
+      background: #fcf9f5;
+      border-radius: 60px 12px 60px 12px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 8px 24px var(--shadow);
+      transition: all 0.2s ease;
+      border: 1px solid #ede8e0;
+    }
+    .shelf-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 32px -12px rgba(31,28,24,0.18);
+      border-color: var(--lichen);
+    }
+    .shelf-card .icon {
+      font-size: 2.4rem;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+    .shelf-card h3 {
+      font-size: 1.9rem;
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      margin: 0.2rem 0 0.4rem;
+    }
+    .shelf-card .count {
+      font-size: 0.8rem;
+      color: var(--dusk);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .shelf-card p {
+      font-size: 0.95rem;
+      color: #3f3a34;
+      margin-bottom: 1.2rem;
+    }
+    .shelf-card .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .shelf-card .tag-group span {
+      background: #e8e2d9;
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      letter-spacing: 0.3px;
+      color: #2b2823;
+    }
+    .shelf-card .tag-group span.ember-tag { background: var(--ember); color: #f5f1eb; }
+    .shelf-card .tag-group span.moss-tag { background: var(--moss); color: #f5f1eb; }
+
+    /* ----- featured category (full width) ----- */
+    .featured-category {
+      margin: 3rem 0 4rem;
+      background: var(--card-bg);
+      padding: 2.8rem 3.5rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 6px 24px var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .featured-category .feat-text h2 {
+      font-size: 3rem;
+      margin-bottom: 0.2rem;
+    }
+    .featured-category .feat-text .meta-badge {
+      background: var(--ember);
+      margin-bottom: 0.6rem;
+    }
+    .featured-category .feat-stats {
+      display: flex;
+      gap: 2rem;
+      justify-content: flex-end;
+      font-size: 0.95rem;
+    }
+    .featured-category .feat-stats div { text-align: center; }
+    .featured-category .feat-stats .number { font-size: 2.2rem; font-family: 'Instrument Serif', serif; color: var(--moss); }
+
+    /* ----- footer (handcrafted) ----- */
+    .footprint {
+      margin-top: 5rem;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+    .footprint .col h4 { font-family: 'Instrument Serif', serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .footprint .col a { display: block; margin-bottom: 0.3rem; color: #3f3a34; }
+    .footprint .col a:hover { color: var(--moss); }
+    hr { border: 0; border-top: 1px solid var(--border-soft); margin: 2rem 0; }
+
+    /* ----- responsive ----- */
+    @media (max-width: 1000px) {
+      .categories-hero { grid-template-columns: 1fr; }
+      .categories-hero .lead { border-right: 0; padding-right: 0; }
+      .footprint { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 3rem; }
+      .category-shelves { grid-template-columns: repeat(2, 1fr); }
+      .featured-category { grid-template-columns: 1fr; text-align: center; }
+      .featured-category .feat-stats { justify-content: center; }
+    }
+    @media (max-width: 680px) {
+      .nav-bridge { flex-direction: column; gap: 1rem; align-items: start; }
+      .footprint { grid-template-columns: 1fr; }
+      .category-shelves { grid-template-columns: 1fr; }
+      .featured-category { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (floating bridge) -->
+  <nav class="nav-bridge">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      Hollowmere Seedling · Almanor
+    </div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="cookies.html">Cookies</a></li>
+      <li><a href="categories.html" style="border-bottom-color: var(--moss);">Categories</a></li>
+      <li><a href="disclamier.html">Disclaimer</a></li>
+    </div>
+  </nav>
+
+  <!-- categories hero: the garden of topics -->
+  <section class="categories-hero">
+    <div class="lead">
+      <span class="meta-badge">🌿 categories · almanor</span>
+      <h1>Shelves of the quiet garden</h1>
+      <p style="font-size: 1.2rem; color: #3f3a34;">Every category is a plot in our shared almanor — from shadowed roots to the brightest blossoms. Wander where your curiosity leads.</p>
+      <div style="display: flex; gap: 0.8rem; margin-top: 1.5rem; flex-wrap: wrap;">
+        <span class="badge-soft">🌱 12 growing topics</span>
+        <span class="badge-soft">📖 89 entries</span>
+        <span class="badge-soft">🕯️ updated daily</span>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="card-mini">
+        <span style="color: var(--ember); font-size: 0.8rem; letter-spacing: 1px;">THE PATH</span>
+        <h3>Follow the seasons</h3>
+        <p style="font-size: 0.9rem;">Our categories mirror the turning year — from spring whispers to winter rest.</p>
+      </div>
+      <div class="card-mini">
+        <span style="color: var(--moss); font-size: 0.8rem; letter-spacing: 1px;">THE SOIL</span>
+        <h3>Deepen your roots</h3>
+        <p style="font-size: 0.9rem;">Each section offers layered knowledge: folklore, cultivation, and quiet observation.</p>
+      </div>
+      <div class="card-mini">
+        <span style="color: var(--dusk); font-size: 0.8rem; letter-spacing: 1px;">THE HARVEST</span>
+        <h3>What you'll find</h3>
+        <p style="font-size: 0.9rem;">Essays, field notes, recipes, and meditations — all rooted in the almanor's ethos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- category grid (shelves) -->
+  <div class="category-shelves">
+    <!-- card 1 -->
+    <div class="shelf-card">
+      <div class="icon">🌱</div>
+      <h3>Seedling & Sprout</h3>
+      <div class="count">14 entries</div>
+      <p>Beginnings, germination, and the first unfurling of leaves. Essential for every new gardener.</p>
+      <div class="tag-group">
+        <span>germination</span>
+        <span class="ember-tag">starter</span>
+        <span>soil</span>
+      </div>
+    </div>
+    <!-- card 2 -->
+    <div class="shelf-card">
+      <div class="icon">🌿</div>
+      <h3>Herbarium</h3>
+      <div class="count">21 entries</div>
+      <p>Medicinal, culinary, and magical herbs — their lore, uses, and cultivation in the hollow.</p>
+      <div class="tag-group">
+        <span>medicinal</span>
+        <span class="moss-tag">wildcraft</span>
+        <span>recipes</span>
+      </div>
+    </div>
+    <!-- card 3 -->
+    <div class="shelf-card">
+      <div class="icon">🌳</div>
+      <h3>Woodland & Canopy</h3>
+      <div class="count">9 entries</div>
+      <p>Trees, shrubs, and the deep shade. Essays on oak, ash, and the spirit of the forest.</p>
+      <div class="tag-group">
+        <span>trees</span>
+        <span>folklore</span>
+        <span class="ember-tag">canopy</span>
+      </div>
+    </div>
+    <!-- card 4 -->
+    <div class="shelf-card">
+      <div class="icon">🍄</div>
+      <h3>Fungi & Decay</h3>
+      <div class="count">8 entries</div>
+      <p>Mycelial networks, mushrooms, and the quiet work of decomposition. The underground almanor.</p>
+      <div class="tag-group">
+        <span>mycology</span>
+        <span class="moss-tag">decay</span>
+        <span>foraging</span>
+      </div>
+    </div>
+    <!-- card 5 -->
+    <div class="shelf-card">
+      <div class="icon">🌼</div>
+      <h3>Flowering & Pollen</h3>
+      <div class="count">16 entries</div>
+      <p>Blossoms, bees, and the dance of pollination. A celebration of colour and fragrance.</p>
+      <div class="tag-group">
+        <span>pollinators</span>
+        <span>perennials</span>
+        <span class="ember-tag">bloom</span>
+      </div>
+    </div>
+    <!-- card 6 -->
+    <div class="shelf-card">
+      <div class="icon">🌾</div>
+      <h3>Grain & Ground</h3>
+      <div class="count">6 entries</div>
+      <p>Grains, grasses, and the humble ground. From wheat to wild rye, and the bread of the earth.</p>
+      <div class="tag-group">
+        <span>grains</span>
+        <span>harvest</span>
+        <span class="moss-tag">ground</span>
+      </div>
+    </div>
+    <!-- card 7 -->
+    <div class="shelf-card">
+      <div class="icon">🪴</div>
+      <h3>Potted & Domestic</h3>
+      <div class="count">10 entries</div>
+      <p>Houseplants, balcony gardens, and the intimacy of tending life indoors.</p>
+      <div class="tag-group">
+        <span>houseplants</span>
+        <span>urban</span>
+        <span>care</span>
+      </div>
+    </div>
+    <!-- card 8 -->
+    <div class="shelf-card">
+      <div class="icon">📜</div>
+      <h3>Almanor Lore</h3>
+      <div class="count">5 entries</div>
+      <p>The stories behind the almanor: history, myth, and the whispered tales of Hollowmere.</p>
+      <div class="tag-group">
+        <span>history</span>
+        <span class="ember-tag">myth</span>
+        <span>folk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- featured category (full width) -->
+  <div class="featured-category">
+    <div class="feat-text">
+      <span class="meta-badge">⭐ featured · herbarium</span>
+      <h2>The herbarium chronicles</h2>
+      <p style="font-size: 1.05rem;">Our most extensive category — deep dives into yarrow, mugwort, rosemary, and the forgotten healers. New entries added with each full moon.</p>
+      <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem;">
+        <span class="badge-soft">🧪 21 monographs</span>
+        <span class="badge-soft">📖 3 field guides</span>
+        <span class="badge-soft">🌿 12 recipes</span>
+      </div>
+    </div>
+    <div class="feat-stats">
+      <div><span class="number">21</span><br>entries</div>
+      <div><span class="number">8</span><br>contributors</div>
+      <div><span class="number">★</span><br>most visited</div>
+    </div>
+  </div>
+
+  <!-- footer (handcrafted) -->
+  <footer class="footprint">
+    <div class="col">
+      <h4>Hollowmere · Almanor</h4>
+      <p style="color: #3f3a34;">A journal of shadow, soil, and the slow bloom. Founded in the spirit of the old world gardens.</p>
+      <p style="margin-top: 1rem; font-size: 0.8rem;">© 2026 · All rights reserved</p>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="categories.html">Categories</a><a href="#">Archive</a><a href="#">Authors</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <a href="#">FAQ</a><a href="#">Editorial Policy</a><a href="cookies.html">Cookie Policy</a><a href="#">Sitemap</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

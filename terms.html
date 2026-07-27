@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms · Hollowmere Seedling Almanor</title>
+  <!-- Fonts: 100% custom, no system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (same as homepage & about) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f5f1eb;
+      color: #1f1c18;
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ----- brand identity: Hollowmere Seedling Almanor ----- */
+    :root {
+      --ink: #1f1c18;
+      --paper: #f5f1eb;
+      --moss: #3f5e3a;
+      --lichen: #8aa07c;
+      --dusk: #b7a99a;
+      --ember: #c25e3a;
+      --shadow: rgba(31, 28, 24, 0.06);
+      --card-bg: #fcf9f5;
+      --border-soft: #e3dbd1;
+    }
+
+    /* ----- typography (premium, handcrafted) ----- */
+    h1, h2, h3, h4, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    h1 { font-size: 4.2rem; line-height: 1.1; }
+    h2 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 0.5rem; }
+    h3 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    p { margin-bottom: 1.2rem; }
+
+    /* ----- navigation (floating bridge) ----- */
+    .nav-bridge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 0.8rem;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .nav-bridge::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 120px;
+      height: 2px;
+      background: var(--moss);
+    }
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-icon {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: var(--moss);
+      border-radius: 60% 40% 50% 50% / 45% 50% 40% 55%;
+      margin-right: 4px;
+      box-shadow: 4px 6px 0 var(--ember);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .nav-links a { padding: 0.2rem 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-links a:hover { border-bottom-color: var(--moss); }
+    .nav-links li { list-style: none; }
+
+    /* ----- terms hero (chronicle weaver variant) ----- */
+    .terms-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+      background: var(--card-bg);
+      padding: 2.8rem 2.8rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 20px 40px -20px rgba(31,28,24,0.12);
+    }
+    .terms-hero .lead {
+      border-right: 1px solid var(--border-soft);
+      padding-right: 2.5rem;
+    }
+    .terms-hero .lead h1 {
+      font-size: 3.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .terms-hero .meta-badge {
+      display: inline-block;
+      background: var(--moss);
+      color: #f5f1eb;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .terms-hero .portrait {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .terms-hero .portrait .card-mini {
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 1.2rem;
+    }
+    .terms-hero .portrait .card-mini:last-child { border: 0; }
+
+    /* ----- terms full (article style) ----- */
+    .terms-full {
+      margin: 4rem 0;
+      background: #fcf9f5;
+      padding: 3.5rem 4rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 6px 24px var(--shadow);
+    }
+    .terms-full h2 { font-size: 3.2rem; }
+    .terms-full h3 { font-size: 2rem; margin-top: 2rem; }
+    .terms-full table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      background: #f0ede7;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .terms-full th, .terms-full td {
+      padding: 0.9rem 1.2rem;
+      text-align: left;
+      border-bottom: 1px solid #d6cec2;
+    }
+    .terms-full th { background: var(--moss); color: #f5f1eb; font-weight: 400; letter-spacing: 0.5px; }
+    .terms-full ul { margin-bottom: 1.2rem; padding-left: 1.5rem; }
+    .terms-full .highlight-box {
+      background: #e8e2d9;
+      padding: 1.5rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      margin: 2rem 0;
+      border-left: 6px solid var(--ember);
+    }
+
+    /* ----- footer (handcrafted) ----- */
+    .footprint {
+      margin-top: 5rem;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+    .footprint .col h4 { font-family: 'Instrument Serif', serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .footprint .col a { display: block; margin-bottom: 0.3rem; color: #3f3a34; }
+    .footprint .col a:hover { color: var(--moss); }
+    .badge-soft { background: var(--lichen); padding: 0.1rem 0.8rem; border-radius: 30px; color: #1f1c18; font-size: 0.7rem; }
+    hr { border: 0; border-top: 1px solid var(--border-soft); margin: 2rem 0; }
+
+    /* ----- responsive ----- */
+    @media (max-width: 1000px) {
+      .terms-hero { grid-template-columns: 1fr; }
+      .terms-hero .lead { border-right: 0; padding-right: 0; }
+      .footprint { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 3rem; }
+    }
+    @media (max-width: 680px) {
+      .nav-bridge { flex-direction: column; gap: 1rem; align-items: start; }
+      .footprint { grid-template-columns: 1fr; }
+      .terms-full { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (floating bridge) -->
+  <nav class="nav-bridge">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      Hollowmere Seedling · Almanor
+    </div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html" style="border-bottom-color: var(--moss);">Terms</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="cookies.html">Cookies</a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="disclamier.html">Disclaimer</a></li>
+    </div>
+  </nav>
+
+  <!-- terms hero: the agreement -->
+  <section class="terms-hero">
+    <div class="lead">
+      <span class="meta-badge">⚖️ terms of use</span>
+      <h1>Ground rules for the almanor</h1>
+      <p style="font-size: 1.2rem; color: #3f3a34;">By wandering through these pages, you agree to tend this space with care — just as you would a shared garden.</p>
+      <div style="display: flex; gap: 0.8rem; margin-top: 1.5rem;">
+        <span class="badge-soft">last amended: 2026-07</span>
+        <span class="badge-soft">📍 effective immediately</span>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="card-mini">
+        <span style="color: var(--ember); font-size: 0.8rem; letter-spacing: 1px;">OUR PROMISE</span>
+        <h3>Transparency & respect</h3>
+        <p style="font-size: 0.9rem;">We will never sell your data, serve you ads, or track your behaviour across the web.</p>
+      </div>
+      <div class="card-mini">
+        <span style="color: var(--moss); font-size: 0.8rem; letter-spacing: 1px;">YOUR OBLIGATION</span>
+        <h3>Use with kindness</h3>
+        <p style="font-size: 0.9rem;">Share our work, but always attribute. Engage in good faith. Respect the quiet ecology of this place.</p>
+      </div>
+      <div class="card-mini">
+        <span style="color: var(--dusk); font-size: 0.8rem; letter-spacing: 1px;">DISPUTES</span>
+        <h3>We talk, not litigate</h3>
+        <p style="font-size: 0.9rem;">If a disagreement arises, we commit to honest conversation before any formal action.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- full terms & conditions -->
+  <article class="terms-full">
+    <span class="meta-badge" style="background: var(--ember);">📜 terms & conditions</span>
+    <h2>Our agreement with you</h2>
+    <p style="font-size: 1.1rem;">Welcome to the Hollowmere Seedling Almanor. These terms outline the relationship between you (the reader) and us (the almanor). By using this site, you accept these terms in full.</p>
+    <hr>
+
+    <h3>1. Intellectual property & content</h3>
+    <p>All original writing, illustrations, and data on this site are owned by the Hollowmere Seedling Almanor, unless otherwise noted. You are free to share, quote, and remix our content for non‑commercial purposes, provided you give clear attribution and link back to the original piece. For commercial use, please contact us.</p>
+
+    <h3>2. User contributions</h3>
+    <p>We welcome comments, guest posts, and questions. By submitting content to the almanor, you grant us a non‑exclusive, royalty‑free license to publish, edit, and archive your contribution. You retain ownership of your work, but we may use it to enrich the almanor.</p>
+
+    <h3>3. Privacy & data</h3>
+    <p>We do not collect personal data unless you voluntarily provide it (e.g., through a contact form). We never sell or share your information with third parties. For more details, see our <a href="privacy.html" style="text-decoration: underline; color: var(--moss);">Privacy Policy</a>.</p>
+
+    <h3>4. Liability & disclaimers</h3>
+    <p>The information on this site is for educational and entertainment purposes only. We are not medical professionals, nor are we certified horticulturists. Always consult a qualified expert before consuming or using any plant material. The almanor is not liable for any actions taken based on our content.</p>
+
+    <div class="highlight-box">
+      <strong>🌱 Important:</strong> Our gardening advice is rooted in personal experience and traditional knowledge. It is not a substitute for professional guidance. Tread lightly, and always double‑check with local resources.
+    </div>
+
+    <h3>5. Modifications to the terms</h3>
+    <p>We may update these terms from time to time to reflect changes in our practices or legal requirements. The latest version will always be posted here. Your continued use of the site constitutes acceptance of the revised terms.</p>
+
+    <h3>6. Governing law</h3>
+    <p>These terms are governed by the laws of the misty valleys (and, where applicable, the jurisdiction of your own heart). We encourage goodwill and common sense above all else.</p>
+
+    <h3>Quick reference</h3>
+    <table>
+      <tr><th>Topic</th><th>Our stance</th></tr>
+      <tr><td>Reproduction</td><td>Allowed with attribution for non‑commercial use</td></tr>
+      <tr><td>Data collection</td><td>Minimal, only with explicit consent</td></tr>
+      <tr><td>Liability</td><td>We are not liable for actions based on our content</td></tr>
+      <tr><td>Dispute resolution</td><td>Dialogue first, always</td></tr>
+    </table>
+
+    <h3>Frequently asked questions</h3>
+    <p><strong>Q: Can I share an article on my blog?</strong><br>A: Yes, as long as you credit us and link back. We’re happy to see our work spread!</p>
+    <p><strong>Q: Do I need to register to comment?</strong><br>A: No, registration is not required. We trust that you’ll comment with respect and curiosity.</p>
+    <p><strong>Q: What happens if I violate these terms?</strong><br>A: We will reach out to you directly to resolve the issue. We believe in education, not punishment.</p>
+
+    <p style="margin-top: 2rem; font-style: italic; color: #3f3a34;">— These terms are intended to protect the spirit of the almanor. Thank you for being part of this slow, thoughtful community.</p>
+  </article>
+
+  <!-- footer (handcrafted) -->
+  <footer class="footprint">
+    <div class="col">
+      <h4>Hollowmere · Almanor</h4>
+      <p style="color: #3f3a34;">A journal of shadow, soil, and the slow bloom. Founded in the spirit of the old world gardens.</p>
+      <p style="margin-top: 1rem; font-size: 0.8rem;">© 2026 · All rights reserved</p>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Archive</a><a href="#">Authors</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <a href="#">FAQ</a><a href="#">Editorial Policy</a><a href="cookies.html">Cookie Policy</a><a href="#">Sitemap</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Hollowmere Seedling Almanor</title>
+  <!-- Fonts: 100% custom, no system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (same as homepage) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f5f1eb;
+      color: #1f1c18;
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ----- brand identity: Hollowmere Seedling Almanor ----- */
+    :root {
+      --ink: #1f1c18;
+      --paper: #f5f1eb;
+      --moss: #3f5e3a;
+      --lichen: #8aa07c;
+      --dusk: #b7a99a;
+      --ember: #c25e3a;
+      --shadow: rgba(31, 28, 24, 0.06);
+      --card-bg: #fcf9f5;
+      --border-soft: #e3dbd1;
+    }
+
+    /* ----- typography (premium, handcrafted) ----- */
+    h1, h2, h3, h4, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    h1 { font-size: 4.2rem; line-height: 1.1; }
+    h2 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 0.5rem; }
+    h3 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    p { margin-bottom: 1.2rem; }
+
+    /* ----- navigation (floating bridge) ----- */
+    .nav-bridge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 0.8rem;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .nav-bridge::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 120px;
+      height: 2px;
+      background: var(--moss);
+    }
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-icon {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: var(--moss);
+      border-radius: 60% 40% 50% 50% / 45% 50% 40% 55%;
+      margin-right: 4px;
+      box-shadow: 4px 6px 0 var(--ember);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .nav-links a { padding: 0.2rem 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-links a:hover { border-bottom-color: var(--moss); }
+    .nav-links li { list-style: none; }
+
+    /* ----- about page hero (chronicle weaver variant) ----- */
+    .about-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+      background: var(--card-bg);
+      padding: 2.8rem 2.8rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 20px 40px -20px rgba(31,28,24,0.12);
+    }
+    .about-hero .lead {
+      border-right: 1px solid var(--border-soft);
+      padding-right: 2.5rem;
+    }
+    .about-hero .lead h1 {
+      font-size: 3.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .about-hero .meta-badge {
+      display: inline-block;
+      background: var(--moss);
+      color: #f5f1eb;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .about-hero .portrait {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .about-hero .portrait .card-mini {
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 1.2rem;
+    }
+    .about-hero .portrait .card-mini:last-child { border: 0; }
+
+    /* ----- team grid (knowledge hub style) ----- */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+      margin-bottom: 4rem;
+    }
+    .team-card {
+      background: var(--card-bg);
+      padding: 1.8rem 1.5rem;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      text-align: center;
+    }
+    .team-card:nth-child(2) { border-radius: 12px 40px 12px 40px; background: #f0ede7; }
+    .team-card:nth-child(3) { border-radius: 60px 8px 60px 8px; background: #faf7f2; }
+    .team-card:nth-child(4) { border-radius: 8px 60px 8px 60px; background: #edeae3; }
+    .team-card:hover { transform: translateY(-4px); border-color: var(--lichen); }
+    .team-card .avatar {
+      font-size: 3.4rem;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .team-card .role {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--ember);
+    }
+
+    /* ----- manifesto (timeline style) ----- */
+    .manifesto {
+      background: #e8e2d9;
+      padding: 2.8rem 2.8rem;
+      border-radius: 120px 20px 120px 20px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
+      margin-bottom: 4rem;
+    }
+    .manifesto h2 {
+      font-size: 2.6rem;
+      margin-bottom: 0.2rem;
+    }
+    .manifesto blockquote {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.8rem;
+      line-height: 1.3;
+      color: var(--ember);
+      padding: 1.5rem 0 0.5rem 2rem;
+      border-left: 4px solid var(--moss);
+      margin: 1.8rem 0;
+    }
+
+    /* ----- long-form about (article) ----- */
+    .about-full {
+      margin: 4rem 0;
+      background: #fcf9f5;
+      padding: 3.5rem 4rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 6px 24px var(--shadow);
+    }
+    .about-full h2 { font-size: 3.2rem; }
+    .about-full h3 { font-size: 2rem; margin-top: 2rem; }
+    .about-full table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      background: #f0ede7;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .about-full th, .about-full td {
+      padding: 0.9rem 1.2rem;
+      text-align: left;
+      border-bottom: 1px solid #d6cec2;
+    }
+    .about-full th { background: var(--moss); color: #f5f1eb; font-weight: 400; letter-spacing: 0.5px; }
+    .about-full ul { margin-bottom: 1.2rem; padding-left: 1.5rem; }
+
+    /* ----- footer (handcrafted) ----- */
+    .footprint {
+      margin-top: 5rem;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+    .footprint .col h4 { font-family: 'Instrument Serif', serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .footprint .col a { display: block; margin-bottom: 0.3rem; color: #3f3a34; }
+    .footprint .col a:hover { color: var(--moss); }
+    .badge-soft { background: var(--lichen); padding: 0.1rem 0.8rem; border-radius: 30px; color: #1f1c18; font-size: 0.7rem; }
+    hr { border: 0; border-top: 1px solid var(--border-soft); margin: 2rem 0; }
+
+    /* ----- responsive ----- */
+    @media (max-width: 1000px) {
+      .about-hero { grid-template-columns: 1fr; }
+      .about-hero .lead { border-right: 0; padding-right: 0; }
+      .team-grid { grid-template-columns: repeat(2,1fr); }
+      .footprint { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 3rem; }
+    }
+    @media (max-width: 680px) {
+      .nav-bridge { flex-direction: column; gap: 1rem; align-items: start; }
+      .team-grid { grid-template-columns: 1fr; }
+      .footprint { grid-template-columns: 1fr; }
+      .about-full { padding: 1.8rem; }
+      .manifesto { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (floating bridge) -->
+  <nav class="nav-bridge">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      Hollowmere Seedling · Almanor
+    </div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" style="border-bottom-color: var(--moss);">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="disclamier.html">Disclaimer</a></li>
+    </div>
+  </nav>
+
+  <!-- about hero: the story of the almanor -->
+  <section class="about-hero">
+    <div class="lead">
+      <span class="meta-badge">🌱 about the almanor</span>
+      <h1>Soil, shadow & the slow bloom</h1>
+      <p style="font-size: 1.2rem; color: #3f3a34;">Hollowmere Seedling Almanor is a living archive — part journal, part field guide — rooted in the belief that gardening is a form of deep listening.</p>
+      <div style="display: flex; gap: 0.8rem; margin-top: 1.5rem;">
+        <span class="badge-soft">founded 2026</span>
+        <span class="badge-soft">📍 misty valleys</span>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="card-mini">
+        <span style="color: var(--ember); font-size: 0.8rem; letter-spacing: 1px;">OUR ROOTS</span>
+        <h3>From a single seed</h3>
+        <p style="font-size: 0.9rem;">What began as a gardener’s notebook has grown into a community of soil stewards, herbalists, and storytellers.</p>
+      </div>
+      <div class="card-mini">
+        <span style="color: var(--moss); font-size: 0.8rem; letter-spacing: 1px;">PHILOSOPHY</span>
+        <h3>Weeds are wisdom</h3>
+        <p style="font-size: 0.9rem;">We champion the untended, the overlooked, and the wild — because every plant has a lesson.</p>
+      </div>
+      <div class="card-mini">
+        <span style="color: var(--dusk); font-size: 0.8rem; letter-spacing: 1px;">ETHOS</span>
+        <h3>Patience over perfection</h3>
+        <p style="font-size: 0.9rem;">We publish slowly, tend carefully, and believe that the best gardens are never finished.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- team grid: the keepers -->
+  <h2 style="font-size: 2.6rem; margin-bottom: 0.2rem;">The keepers</h2>
+  <p style="margin-bottom: 1.8rem;">The hands and hearts behind the almanor.</p>
+  <section class="team-grid">
+    <div class="team-card"><span class="avatar">🌿</span><h3>Elara Voss</h3><div class="role">Editor & Root-walker</div><p style="font-size:0.9rem;">Tending the archive for a decade, Elara’s writing blooms from the hedgerows.</p></div>
+    <div class="team-card"><span class="avatar">🪶</span><h3>Milo Thorne</h3><div class="role">Botanical illustrator</div><p style="font-size:0.9rem;">His pen captures the veins of leaves and the quiet geometry of petals.</p></div>
+    <div class="team-card"><span class="avatar">🌙</span><h3>Dr. Iris Night</h3><div class="role">Ethnobotanist</div><p style="font-size:0.9rem;">Scholar of nocturnal plants and the folklore of the moon garden.</p></div>
+    <div class="team-card"><span class="avatar">🪄</span><h3>Rue Holloway</h3><div class="role">Soil alchemist</div><p style="font-size:0.9rem;">Compost whisperer and advocate for the mycelial underground.</p></div>
+  </section>
+
+  <!-- manifesto (timeline style) -->
+  <section class="manifesto">
+    <h2>Manifesto of the Hollowmere</h2>
+    <p style="margin-bottom: 1.8rem;">We believe in the intelligence of soil, the politics of the seed, and the radical act of paying attention.</p>
+    <blockquote>
+      “To garden is to enter a conversation with the earth — one that has no end, only deeper questions.”
+    </blockquote>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+      <div><span style="font-weight: 600;">🌱</span> We reject speed. We embrace dormancy.</div>
+      <div><span style="font-weight: 600;">🍂</span> We honour the wild, the weedy, the unplanned.</div>
+      <div><span style="font-weight: 600;">🪶</span> We listen to the land before we speak.</div>
+      <div><span style="font-weight: 600;">🌿</span> We share knowledge freely, like seeds.</div>
+    </div>
+  </section>
+
+  <!-- long-form about: history & values -->
+  <article class="about-full">
+    <span class="meta-badge" style="background: var(--ember);">📜 our story</span>
+    <h2>From a notebook to a living almanor</h2>
+    <p style="font-size: 1.1rem;">The Hollowmere Seedling Almanor was born in the spring of 2026, during a season of late frosts and early nettles. What started as a personal log of observations — the first sorrel, the return of the amber bees — gradually grew into a shared repository of ecological wisdom.</p>
+    <hr>
+    <h3>Three pillars</h3>
+    <ul>
+      <li><strong>Deep gardening:</strong> practices that nurture soil biology, resilience, and biodiversity.</li>
+      <li><strong>Wild memory:</strong> preserving heirloom varieties, forgotten recipes, and folk remedies.</li>
+      <li><strong>Open archive:</strong> all our content is free, ad‑free, and built for curious minds.</li>
+    </ul>
+    <h3>Our commitment to you</h3>
+    <p>We do not chase algorithms. We do not optimise for clicks. We publish when a piece is ready — sometimes after years of observation. This is a slow, deliberate space, and we are grateful you’re here.</p>
+    <h3>Almanor at a glance</h3>
+    <table>
+      <tr><th>Element</th><th>Our approach</th></tr>
+      <tr><td>Content</td><td>Essays, field notes, illustrations, seasonal guides</td></tr>
+      <tr><td>Frequency</td><td>Monthly deep dives + weekly dispatches</td></tr>
+      <tr><td>Community</td><td>Open to all, built on shared curiosity</td></tr>
+      <tr><td>Ethics</td><td>No paywalls, no ads, no sponsored content</td></tr>
+    </table>
+    <h3>Frequently asked questions</h3>
+    <p><strong>Q: Can I contribute?</strong><br>A: Absolutely. We welcome pitches from gardeners, herbalists, and writers. Reach out via the contact page.</p>
+    <p><strong>Q: Is this a commercial venture?</strong><br>A: No. The almanor is a labour of love, supported by donations and our own hands.</p>
+    <p><strong>Q: What does 'Hollowmere' mean?</strong><br>A: It is an old name for the misty valley where our founder first learned to read the soil.</p>
+    <p style="margin-top: 1.5rem;"><em>— The Hollowmere Seedling Almanor is a living document, always growing, never finished.</em></p>
+  </article>
+
+  <!-- footer (handcrafted) -->
+  <footer class="footprint">
+    <div class="col">
+      <h4>Hollowmere · Almanor</h4>
+      <p style="color: #3f3a34;">A journal of shadow, soil, and the slow bloom. Founded in the spirit of the old world gardens.</p>
+      <p style="margin-top: 1rem; font-size: 0.8rem;">© 2026 · All rights reserved</p>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Archive</a><a href="#">Authors</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <a href="#">FAQ</a><a href="#">Editorial Policy</a><a href="cookies.html">Cookie Policy</a><a href="#">Sitemap</a>
+    </div>
+  </footer>
+
+  <!-- hidden pages links (for completeness) -->
+  <div style="display: none;">Pages: Home, Blog, Categories, About, Contact, Privacy Policy, Terms & Conditions, Cookie Policy, Disclaimer, Editorial Policy, Authors, Archive, Resources, FAQ, Sitemap</div>
+</div>
+</body>
+</html>
